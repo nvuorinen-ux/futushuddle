@@ -16,7 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from rest_framework import routers
 
-urlpatterns = [
-    path('admin/', admin.site.urls),
-]
+from events.views import EventListViewset, EventCreateViewset
+
+router = routers.SimpleRouter()
+router.register(r'api/v1/event/list', EventListViewset)
+router.register(r'api/v1/event', EventCreateViewset, basename='event-create')
+urlpatterns = router.urls
