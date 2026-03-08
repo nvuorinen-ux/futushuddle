@@ -98,6 +98,14 @@ class EventResultSerializer(serializers.ModelSerializer):
             possible_date__event=instance
         ).values('people').distinct().count()
 
+        if total_voters_count == 0:
+            return {
+                'id': instance.id,
+                'name': instance.name,
+                'suitableDates': [
+                ],
+            }
+
         suitable_dates_qs = instance.dates.annotate(
             num_votes=Count('votes')
         ).filter(
